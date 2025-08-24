@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>EZ Labs Launch Timer</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body>
+  <div id="countdown">00d 00h 00m 00s</div>
+  <script src="countdown.js"></script>
+</body>
+</html>
+body {
+  background: black;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+#countdown {
+  color: white;
+  font-size: 4rem;
+  font-family: sans-serif;
+  text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+const target = new Date(2025, 8, 1, 18, 0, 0); // Sept 1, 2025, 18:00
+const el = document.getElementById('countdown');
+
+function update() {
+  const now = new Date();
+  const diff = target - now;
+
+  if (diff <= 0) {
+    el.textContent = 'LAUNCH!';
+    return;
+  }
+
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+
+  el.textContent = 
+    `${d.toString().padStart(2,'0')}d ` +
+    `${h.toString().padStart(2,'0')}h ` +
+    `${m.toString().padStart(2,'0')}m ` +
+    `${s.toString().padStart(2,'0')}s`;
+}
+
+setInterval(update, 1000);
+update();
